@@ -1,9 +1,7 @@
 import {
-  "moonbitlang/async",
   "moonbitlang/async/fs",
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/env",
-  "moonbitlang/x/sys",
   "vectie/lepusa",
   "vectie/lepusa/bundle",
   "vectie/lepusa/deployment",
@@ -24,3 +22,7 @@ pkgtype(kind: "executable")
 options(
   targets: { "main.mbt": [ "native" ] },
 )
+
+import {
+  "moonbitlang/async",
+} for "wbtest"

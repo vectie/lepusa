@@ -1,8 +1,8 @@
 import {
+  "moonbitlang/core/env",
   "moonbitlang/async/fs",
   "moonbitlang/core/json",
   "moonbitlang/x/fs" @xfs,
-  "moonbitlang/x/sys",
   "vectie/lepusa",
   "vectie/lepusa/runtime",
   "vectie/lepusa/runtime/bundled",

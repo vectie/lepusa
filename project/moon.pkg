@@ -7,5 +7,9 @@ import {
 }
 
 options(
-  test_import: [ "moonbitlang/async", "moonbitlang/async/fs" ],
+  test_import: [
+    "moonbitlang/async",
+    "moonbitlang/async/fs",
+    "moonbitlang/core/encoding/utf8",
+  ],
 )

@@ -17,8 +17,6 @@ pub fn AppScaffoldResult::files(self : AppScaffoldResult) -> Array[String] {
 
 ///|
 #derive(Debug, Eq)
-#derive(Debug, Eq)
-#derive(Debug, Eq)
 struct ScaffoldFile {
   path : String
   content : String

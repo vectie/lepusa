@@ -255,7 +255,7 @@ async test "project config loads file relative resources" {
     create_mode=CreateOrTruncate,
     permission=0o644,
   )
-  match ProjectConfig::load(root + "/lepusa.json") {
+  match @project.ProjectConfig::load(root + "/lepusa.json") {
     Ok(project) =>
       match project.manifest().bundle_plan(project.root(), target=Linux) {
         Ok(plan) => {
@@ -267,7 +267,7 @@ async test "project config loads file relative resources" {
       }
     Err(problems) => abort(problems.join(", "))
   }
-  match ProjectConfig::load(root + "/lepusa.json") {
+  match @project.ProjectConfig::load(root + "/lepusa.json") {
     Ok(project) =>
       match project.manifest().bundle_plan(project.root(), target=Windows) {
         Ok(plan) => {

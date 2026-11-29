@@ -8,12 +8,12 @@
 import {
   "moonbitlang/async@0.22.11",
   "moonbitlang/x@0.5.9",
-  "vectie/moonlib@0.1.19",
+  "vectie/moonlib@0.1.24",
 }
 
 name = "vectie/lepusa"
 
-version = "0.1.6"
+version = "0.1.7"
 
 readme = "README.mbt.md"
 
