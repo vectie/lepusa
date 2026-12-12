@@ -19,8 +19,8 @@ Lepusa owns:
 
 Consumer products own product behavior, domain routes, schemas, state, service
 APIs, and user-facing workflows. Lepusa should not know what Moondesk,
-MoonGate, MoonRobo, or any other product means; it should know how to host and
-package them.
+MoonGate, MoonRobo, or any other product means. It only needs to know how to
+host and package them.
 
 ## Reading Order
 
@@ -65,8 +65,8 @@ macOS and Linux smoke coverage when both backends are affected.
 - `RuntimePlan`, `RuntimeSession`, `NativeRunnerPlan`, and `BundlePlan` are
   product-neutral contracts. Do not duplicate their decisions in CLI glue.
 - Capability checks should happen before bridge execution, not only in UI code.
-- Packaged assets should be served through the Lepusa asset protocol rather
-  than raw filesystem paths.
+- Packaged assets should be served through the Lepusa asset protocol instead of
+  raw filesystem paths.
 - Product desktop manifests should depend on published Lepusa interfaces, not
   local sibling worktrees.
 

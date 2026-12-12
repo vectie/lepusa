@@ -254,8 +254,8 @@ async bridge executor descriptor, and the `bridgeLoop` adapter, delivery, and
 drain contract. The envelope also records `requestedBridgeMode`,
 `effectiveBridgeMode`, and `bridgeModeGranted`, then reports backend capability
 through `launchCapability`, `backendPreflight`, `targetCanLaunch`, and
-`targetLaunchBlocker`. Passing `--async-bridge` records an async-capable request;
-platforms with packetized drain support keep that effective mode, report
+`targetLaunchBlocker`. Passing `--async-bridge` records an async-capable request.
+Platforms with packetized drain support keep that effective mode, report
 `bridgeModeGranted: true`, and expose a `drainStrategy` of `event-loop`. The
 target launch blocker includes the backend's concrete `asyncBridgeDrainMessage`,
 so dependency or creation-loop failures stay separate from bridge scheduler
@@ -274,7 +274,7 @@ for static multi-window startup and later dynamic windows.
 Generated bridges only expose command routes granted to the current window by
 capabilities. `RuntimePlan::command_routes()` still reports all declared plugin
 routes for metadata and bundling.
-Capability grants can also name `origins` and `platforms`; platform-scoped
+Capability grants can also name `origins` and `platforms`. Platform-scoped
 commands are authorized against `RuntimeConfig.platform` and appear in runtime
 manifests for native diagnostics.
 
@@ -322,7 +322,7 @@ Official plugins can be declared by name, for example
 `{ "name": "singleInstance" }`, `{ "name": "store" }`, `{ "name": "tray" }`,
 `{ "name": "updater" }`, `{ "name": "window" }`,
 `{ "name": "windowState" }`, or
-`{ "name": "fs" }`;
+`{ "name": "fs" }`.
 Lepusa expands those declarations to the package's
 official command contract. Custom plugins can still provide an explicit
 `commands` array.
@@ -337,7 +337,7 @@ MoonBit-native handlers into the project `RuntimeHost` without adding
 moon-suite-specific behavior. `fs` handlers run through the async command
 registry and are constrained by named `filesystemScopes`.
 `process.info`, `process.cwd`, `process.env`, and `process.setEnv` are portable
-handlers; `process.exit` remains a declared route for backend-owned termination
+handlers. `process.exit` remains a declared route for backend-owned termination
 policy.
 
 The `examples/` directory contains checked project manifests for the three
@@ -368,31 +368,7 @@ next to generated bundle files without re-reading project configuration.
 
 Projects can also declare portable runtime assets and sidecar executables in
 `lepusa.json`. Non-executable entries are placed in the target's shared
-resource directory; executable entries are placed beside `lepusa-runtime`,
-retain executable permissions, and are available to local-service commands on
-`PATH`:
-
-```json
-{
-  "bundleResources": [
-    { "source": "public", "path": "public" },
-    {
-      "source": "_build/native/release/build/cmd/server/server.exe",
-      "path": "local-server",
-      "executable": true
-    }
-  ]
-}
-```
-
-Generated launchers expose `LEPUSA_APP_DIR`, `LEPUSA_RESOURCE_DIR`, and
-`LEPUSA_APP_DATA_DIR`, prepend the bundled executable directory to `PATH`, and
-launch from the shared resource directory. This keeps application resources
-read-only while giving sidecars a stable per-user data location.
-
-Projects can also declare portable runtime assets and sidecar executables in
-`lepusa.json`. Non-executable entries are placed in the target's shared
-resource directory; executable entries are placed beside `lepusa-runtime`,
+resource directory, while executable entries are placed beside `lepusa-runtime`,
 retain executable permissions, and are available to local-service commands on
 `PATH`:
 
@@ -457,19 +433,19 @@ the same MoonBit-side validation and scope resolution.
 `localhost.waitUntilReady`, plus service metadata policy. `LocalService` and
 `LocalServiceSupervisorPlan` provide the shared start, readiness, and shutdown
 handoff. Its portable registry reports configured services and delegated
-lifecycle actions; native backends own process execution and HTTP probing.
+lifecycle actions. Native backends own process execution and HTTP probing.
 
 `@lepusa/plugins/deep_link` defines app URL scheme routes such as
 `deepLink.getInitialUrls`, `deepLink.onOpenUrl`, and `deepLink.openUrl`, plus
 scheme/host policy metadata. Its portable sync registry reports initial URLs,
-records delegated registration/open requests, and validates scheme/host policy;
-native backends own OS registration and dispatch.
+records delegated registration/open requests, and validates scheme/host policy.
+Native backends own OS registration and dispatch.
 
 `@lepusa/plugins/single_instance` defines app lock and launch handoff routes
 such as `singleInstance.acquire`, `singleInstance.focus`, and
 `singleInstance.onSecondLaunch`, plus instance-key policy metadata. Its
-portable sync registry tracks primary/secondary launch state and focus requests;
-native backends own cross-process locking and platform window activation.
+portable sync registry tracks primary/secondary launch state and focus requests.
+Native backends own cross-process locking and platform window activation.
 
 `@lepusa/plugins/tray` defines system tray routes such as `tray.setIcon`,
 `tray.setMenu`, `tray.setVisible`, and `tray.onMenuItemClick`, plus menu item
@@ -481,7 +457,7 @@ icon creation and OS menu behavior to native backends.
 `window.close`, `window.focus`, `window.minimize`, `window.maximize`,
 `window.setTitle`, `window.setSize`, and `window.setFullscreen`. Its portable
 registry validates dynamic open payloads and records sync control operations
-for the target window; native backends own the actual WebView/window-manager
+for the target window. Native backends own the actual WebView/window-manager
 calls.
 
 `@lepusa/plugins/auto_launch` defines launch-at-login routes such as
@@ -496,26 +472,26 @@ path.
 `windowState.save`, `windowState.restore`, and `windowState.clear`, plus
 window-label policy metadata. The portable registry stores state in the current
 runtime process for `windowState.save`/`set`, `windowState.restore`/`get`, and
-`windowState.clear`; `WindowStateFileStore` gives native runtimes a durable
+`windowState.clear`. `WindowStateFileStore` gives native runtimes a durable
 file-backed registry once platform loops capture geometry and visibility.
 
 `@lepusa/plugins/updater` defines update lifecycle routes such as
 `updater.check`, `updater.download`, `updater.install`, and
 `updater.downloadAndInstall`, plus feed/channel policy metadata. Its portable
 registry validates update policy and tracks delegated check, download, install,
-and restart lifecycle state; native backends own feed retrieval, signature
+and restart lifecycle state. Native backends own feed retrieval, signature
 verification, installation, and restart.
 
 `@lepusa/plugins/service_discovery` defines service lookup and status routes
 such as `serviceDiscovery.list`, `serviceDiscovery.resolve`,
 `serviceDiscovery.status`, and `serviceDiscovery.onServiceChanged`, plus
 endpoint policy metadata. Its portable registry lists, resolves, and reports
-configured endpoints, including endpoints derived from local services; native
+configured endpoints, including endpoints derived from local services. Native
 backends own resolver integration, health checks, and change watching.
 
 `@lepusa/plugins/dialog` defines platform-neutral dialog routes:
 `dialog.message`, `dialog.confirm`, and `dialog.prompt`. Its portable registry
-validates payloads and returns deterministic runtime-owned responses; native
+validates payloads and returns deterministic runtime-owned responses. Native
 backends own the actual OS dialog implementation.
 
 `@lepusa/plugins/clipboard` provides sync text clipboard handlers backed by
@@ -533,13 +509,13 @@ holding product-specific state.
 
 `@lepusa/plugins/shell` declares explicit shell execution and process lifecycle
 routes. Its portable registry validates commands against an optional allow-list
-and tracks delegated spawned process state, stdin writes, and kill requests;
-native backends own actual OS execution and platform-specific restrictions.
+and tracks delegated spawned process state, stdin writes, and kill requests.
+Native backends own actual OS execution and platform-specific restrictions.
 
 `@lepusa/plugins/process` declares process metadata, environment, and control
 routes behind split `process.info`, `process.environment`, and
 `process.control` permissions. The portable sync registry implements process
-metadata, current-directory, and environment handlers; native backends own
+metadata, current-directory, and environment handlers. Native backends own
 process termination policy.
 
 `@lepusa/plugins/catalog` centralizes official plugin lookup for framework
@@ -608,7 +584,7 @@ command dispatch through the declared capabilities.
 `NativeRunnerPlan` keeps full per-window `RuntimeWebViewSpec` records alongside
 the portable launch manifest so backend implementations can create windows
 without re-deriving bridge hooks or initialization scripts.
-It also exposes `lifecycleOperations` from the current `RuntimeSession`; each
+It also exposes `lifecycleOperations` from the current `RuntimeSession`. Each
 step carries the operations and resulting session snapshot so native backends
 can resolve assets after shutdown or window-event navigation without retaining
 app construction state.
@@ -622,7 +598,7 @@ cross-window asset requests.
 `RuntimeHost::resolve_asset_json(url)` expose the same boundary as a stable
 JSON envelope for native protocol handlers: virtual content, local file paths,
 packaged file paths, or a structured error.
-Use their `resolve_window_asset_json` variants from platform handlers; the
+Use their `resolve_window_asset_json` variants from platform handlers. The
 unscoped forms are for CLI and manifest inspection.
 `lepusa asset <url> --project lepusa.json` prints that envelope directly, so
 desktop projects can smoke-test the custom protocol without starting a WebView.
@@ -632,7 +608,7 @@ It decodes the bridge request object, verifies the route is declared by the
 runtime plan, checks capabilities through the command registry, and returns the
 JSON response shape expected by `window.lepusa`.
 `RuntimeHost::dispatch_json_async(input)` is the native loop path for async
-plugin handlers; sync handlers still run through the same permission checks.
+plugin handlers. Sync handlers still run through the same permission checks.
 `RuntimeHost::bridge_dispatch_task(message)` and
 `NativeRuntime::bridge_dispatch_task(message)` wrap the same bridge request as a
 target-window response task with route metadata and a sync/async mode, so native
@@ -817,7 +793,7 @@ successful plugin responses into a typed `desktop-shell` executable operation.
 This gives platform menu, tray, dock, and app-shell implementations one stable
 native-operation contract while MoonBit keeps permission checks and payload
 validation at the official plugin boundary. The macOS, Linux, and Windows loops
-consume those records from bridge packets; app show/hide/setTheme/exit/restart are
+consume those records from bridge packets. App show/hide/setTheme/exit/restart are
 applied in the native loop, restart relaunches the current command line before
 closing the current window set, macOS also applies app dock visibility,
 macOS/Linux/Windows apply app and window menu bars plus tray operations for
@@ -897,7 +873,7 @@ wrapper for release jobs and future package generators.
 contract into target-aware package commands, expected outputs, and blockers.
 `@lepusa/bundle.write_package_plan` writes `package-plan.json`,
 `package-checklist.md`, and a platform package script (`package.sh` or
-`package.ps1`); Windows also receives an `installer.nsi` script for the setup
+`package.ps1`). Windows also receives an `installer.nsi` script for the setup
 artifact. `lepusa bundle-package-plan` and `lepusa bundle-package-write` are the
 CLI wrappers.
 On macOS, the package script signs the staged app before creating the disk
@@ -913,7 +889,7 @@ files when applicable, and `lepusa-runtime` commands for manifest inspection,
 dry-run launch planning, async bridge launch-session, bridge asset resolution,
 and optional GUI launch. `@lepusa/bundle.write_install_smoke_plan` writes
 `install-smoke-plan.json`, `install-smoke-checklist.md`, and
-`install-smoke.sh`/`install-smoke.ps1`; `lepusa bundle-install-smoke-plan` and
+`install-smoke.sh`/`install-smoke.ps1`. `lepusa bundle-install-smoke-plan` and
 `lepusa bundle-install-smoke-write` expose the same contract for clean-machine
 validation.
 For app authors, `lepusa publish-plan [target] --project lepusa.json` combines
@@ -930,7 +906,7 @@ Bundle verification records target runtime dependencies too: system WebViews
 are reported as declared external dependencies, while file-backed dependencies
 such as Windows `WebView2Loader.dll` are checked at their planned bundle path.
 When a file-backed dependency declares a source path, `bundle-write` copies it
-before verification; the Windows loader source defaults to
+before verification. The Windows loader source defaults to
 `_build/native/debug/build/cmd/runtime/WebView2Loader.dll`.
 Projects can override that path in `lepusa.json`:
 
@@ -954,11 +930,11 @@ into a target native launch session against the target launch contract, separate
 from host dependency availability, and that resolvable initial WebView content
 is present and nonblank. For built-in sync routes that are allowed by a bundled
 WebView, it also runs a packaged bridge dispatch smoke check and verifies the
-response callback script can be produced; custom app routes are skipped until
+response callback script can be produced. Custom app routes are skipped until
 the app supplies generated handlers. It also parses `lepusa/distribution.json`
 and checks that installer metadata includes required artifact, dependency,
 resource, runtime executable, and signing fields. Windows bundles now pass
-structural native launch-session verification cross-target; missing
+structural native launch-session verification cross-target. Missing
 `WebView2Loader.dll` or system WebView runtime placement remains a
 runtime-dependency verification failure. Passing `--json` emits target,
 identifier, signing prerequisites, and the reusable `BundleWriteResult` payload
@@ -1076,7 +1052,7 @@ response-callback script. macOS, Linux, and Windows share the same runtime
 hook-bootstrap and response-script helpers instead of duplicating bridge
 callback semantics in each backend.
 The same runner registers a `WKURLSchemeHandler` for the Lepusa asset protocol.
-MoonBit still owns asset resolution; the Objective-C stub only turns the
+MoonBit still owns asset resolution. The Objective-C stub only turns the
 runtime asset packet into WebKit response/data/finish calls.
 The Linux source-window loop injects the same `window.lepusa` bridge plus a
 WebKitGTK message-handler bootstrap, so sync native commands can round-trip

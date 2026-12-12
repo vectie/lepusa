@@ -28,78 +28,78 @@
 - Add native `run` once the first runtime backend is wired: macOS now has an
   explicit `lepusa run macos --launch` path.
 - Run a desktop counter app authored in MoonBit model/update/view style:
-  `UiProgram` now provides the framework boundary; the remaining proof is a
+  `UiProgram` now provides the framework boundary. The remaining proof is a
   native-window smoke test around a packaged counter.
 - Support direct `WindowConfig::new(..., source=...)` hosting for non-Rabbita
   assets.
 - Add a smoke test that proves the WebView is nonblank: `lepusa verify` now
-  checks resolvable initial WebView assets for nonblank content; a real
+  checks resolvable initial WebView assets for nonblank content. A real
   native-window screenshot smoke remains future platform validation.
 
 ## Milestone 2: Native Runtime
 
-- Add `@lepusa/runtime` host/session boundary over `RuntimePlan`.
-- Add pure custom-protocol asset resolution for bridge, inline, Rabbita, and
-  local assets: typed and JSON protocol-handler envelopes exist
-- Add the native hook JSON codec from generated bridge requests to capability
-  checked `CommandRegistry` dispatch.
-- Add async command registry dispatch for native plugin handlers.
-- Add per-window WebView boot specs for platform backends.
-- Add a portable runtime launch manifest for WebViews, bridge hooks, protocol
+- Build the `@lepusa/runtime` host/session boundary over `RuntimePlan`.
+- Implement pure custom-protocol asset resolution for bridge, inline, Rabbita,
+  and local assets: typed and JSON protocol-handler envelopes exist.
+- Provide the native hook JSON codec from generated bridge requests to
+  capability-checked `CommandRegistry` dispatch.
+- Support async command registry dispatch for native plugin handlers.
+- Define per-window WebView boot specs for platform backends.
+- Ship a portable runtime launch manifest for WebViews, bridge hooks, protocol
   mappings, command routes, and capability grants.
 - Lower `Cmd` startup trees into backend-executable runtime actions.
-- Add runtime lifecycle hooks for startup, shutdown, and window close events:
+- Wire runtime lifecycle hooks for startup, shutdown, and window close events:
   initial generic and native runner lowering exists, and source plus packaged
   prepared run plans now embed startup frontend event scripts into the matching
   WebView initialization script.
-- Add shared `@lepusa/runtime` native backend lowering over portable runtime
+- Share `@lepusa/runtime` native backend lowering over portable runtime
   operations.
-- Add `RuntimeServicePlan` as the service-specific runtime handoff for
+- Expose `RuntimeServicePlan` as the service-specific runtime handoff for
   localhost sidecars, start order, validation, supervisor requirements, and a
   shared start/readiness/shutdown supervisor handoff with native execution
   reports, backend executor hooks, and macOS/Linux/Windows native
   process/readiness execution. Open-window launch paths now execute service
   startup before WebView creation, run `app-will-exit` lifecycle operations
-  after the window loop, and execute service shutdown after that lifecycle step;
-  native service hooks now terminate replaced tracked services and install
-  runner-exit/interruption cleanup on macOS, Linux, and Windows; macOS and
-  Linux native window-close paths now terminate tracked sidecar services inside
+  after the window loop, and execute service shutdown after that lifecycle step.
+  Native service hooks now terminate replaced tracked services and install
+  runner-exit/interruption cleanup on macOS, Linux, and Windows. macOS and
+  Linux native window-close paths also terminate tracked sidecar services inside
   the platform event loop before the normal shutdown report path runs.
-- Add `NativeRuntime` as the single platform-loop facade for backend bootstrap,
-  protocol asset resolution, bridge dispatch, service supervisor
+- Expose `NativeRuntime` as the single platform-loop facade for backend
+  bootstrap, protocol asset resolution, bridge dispatch, service supervisor
   plans/reports/executors, and lifecycle steps.
-- Add a portable bridge dispatch envelope for source and bundled runtimes:
+- Provide a portable bridge dispatch envelope for source and bundled runtimes:
   response JSON plus the WebView callback script now flow through reusable
   runtime APIs and no-window CLI probes.
-- Add a portable bridge handoff envelope for source and bundled runtimes:
+- Provide a portable bridge handoff envelope for source and bundled runtimes:
   sync routes carry an immediate callback script, while async routes return a
   deferred task that platform event loops can schedule without re-decoding.
-- Add `@lepusa/runtime/bundled` for packaged `lepusa/runtime.json` parsing,
+- Ship `@lepusa/runtime/bundled` for packaged `lepusa/runtime.json` parsing,
   asset lookup, lifecycle action selection, and bundled service plans.
-- Add `@lepusa/runtime/macos`, `@lepusa/runtime/windows`, and
+- Ship `@lepusa/runtime/macos`, `@lepusa/runtime/windows`, and
   `@lepusa/runtime/linux` backend descriptor packages with host availability
   checks for WKWebView, WebView2, and WebKitGTK.
-- Add `lepusa verify --strict` as the release gate over the no-write verifier:
-  missing concrete handlers, known target launch blockers, and bundle
+- Enforce `lepusa verify --strict` as the release gate over the no-write
+  verifier: missing concrete handlers, known target launch blockers, and bundle
   release-readiness issues fail CI, while the default verifier stays useful for
   framework contract proofing.
 - Implement or port WebView window creation for macOS, Windows, and Linux:
-  first macOS WKWebView launch path and document-start bridge injection exist;
-  packaged macOS `lepusa-runtime launch` consumes `lepusa/runtime.json`;
-  MoonBit-side macOS bridge message dispatch exists; Objective-C
-  WKScriptMessageHandler wiring for sync command responses exists; macOS
-  WKURLSchemeHandler wiring for Lepusa assets exists; macOS run plans now
-  expose sync versus async bridge route metadata; runtime-owned bridge message
+  First macOS WKWebView launch path and document-start bridge injection exist.
+  Packaged macOS `lepusa-runtime launch` consumes `lepusa/runtime.json`.
+  MoonBit-side macOS bridge message dispatch exists, along with Objective-C
+  WKScriptMessageHandler wiring for sync command responses and macOS
+  WKURLSchemeHandler wiring for Lepusa assets. macOS run plans now
+  expose sync versus async bridge route metadata. Runtime-owned bridge message
   preparation separates native capture from sync/async dispatch and shares hook
-  bootstrap plus callback script generation across macOS, Linux, and Windows;
-  source and bundled runtime bridge tasks now expose route-level sync/async
-  scheduling metadata for backend event loops;
-  bundled runtime bridge transport now preserves packaged plugin registry state
-  across repeated bridge calls; macOS, Linux, and Windows launchers now grant
+  bootstrap plus callback script generation across macOS, Linux, and Windows.
+  Source and bundled runtime bridge tasks now expose route-level sync/async
+  scheduling metadata for backend event loops.
+  Bundled runtime bridge transport now preserves packaged plugin registry state
+  across repeated bridge calls. macOS, Linux, and Windows launchers now grant
   async-capable bridge sessions when the backend advertises packetized
-  event-loop drains; Linux has a WebKitGTK source-window loop
+  event-loop drains. Linux has a WebKitGTK source-window loop
   for resolved HTML/file/remote URLs plus sync WebKitGTK script-message bridge
-  dispatch and package-owned URI scheme asset resolution for packaged manifests;
+  dispatch and package-owned URI scheme asset resolution for packaged manifests.
   Windows now prepares typed WebView2 boot plans, bridge bootstrap scripts, and
   a Win32/WebView2 COM creation loop for source and packaged manifests when
   `WebView2Loader.dll`, its required factory exports, Ole32 COM support, and a
@@ -108,89 +108,89 @@
   WebView2 custom asset protocol serving through
   `https://<protocol>.localhost/...` WebView2 requests mapped back to the stable
   MoonBit `lepusa://...` resolver
-  contract; source and bundled launch-session JSON can now advertise
+  contract. Source and bundled launch-session JSON can now advertise
   async-capable bridge scheduling for native loops that wire deferred
   completion, including the reusable async
   bridge executor descriptor over
-  `NativeRuntime::bridge_async_dispatch_callback`; source and bundled bridge
-  handoffs now expose typed deferred completion envelopes plus FIFO work queues;
-  queue-backed handoff callbacks now give native message handlers a sync entry
-  point that captures async work for later drain; source and bundled bridge
+  `NativeRuntime::bridge_async_dispatch_callback`. Source and bundled bridge
+  handoffs now expose typed deferred completion envelopes plus FIFO work queues.
+  Queue-backed handoff callbacks now give native message handlers a sync entry
+  point that captures async work for later drain. Source and bundled bridge
   loop adapters now package the runtime, queue, callback, pending diagnostics,
   and drain operation for platform event loops, with async message-turn results
-  that normalize immediate scripts and drained completions; launch-session JSON
+  that normalize immediate scripts and drained completions. Launch-session JSON
   now advertises that adapter/delivery/drain boundary as a `bridgeLoop`
-  contract; native launch packets now carry the target window label, and source
+  contract. Native launch packets now carry the target window label, and source
   plus bundled bridge-loop callback bundles bind queue-backed handoff, async
   drain delivery, and executable drain-script payloads to that launched window
-  for platform runners;
+  for platform runners.
   WebView launch contexts now carry the byte packet plus scheduler, executor,
-  and bridge-loop contracts into platform runner code; platform packages now
+  and bridge-loop contracts into platform runner code. Platform packages now
   declare `NativeLaunchCapability` for WebView creation, sync bridge response
-  evaluation, and async bridge drain/evaluate support; scheduler, launch
+  evaluation, and async bridge drain/evaluate support. Scheduler, launch
   capability, and bridge-loop JSON now expose the concrete async drain strategy
   (`unavailable` or `event-loop`) plus a platform-specific
   `asyncBridgeDrainMessage`, so readiness can distinguish route scheduling from
-  the packetized event-loop drain contract; source and packaged run plans
+  the packetized event-loop drain contract. Source and packaged run plans
   now build capability-aware launch sessions for open-window runners before
-  they pass the queue-backed handoff callback into native message handlers;
-  source and bundled bridge adapters now expose a structured
+  they pass the queue-backed handoff callback into native message handlers.
+  Source and bundled bridge adapters now expose a structured
   length-prefixed handoff-packet callback with executable-operation JSON, and
   macOS/Linux/Windows C handlers parse that packet so immediate scripts are evaluated
   while deferred async work remains explicit as a typed `drain-bridge-window`
-  operation in the same packet;
-  source and bundled bridge callback bundles now expose a first-class
+  operation in the same packet.
+  Source and bundled bridge callback bundles now expose a first-class
   `drain-bridge-window` executable operation pointing at the packet-drain
   callback, giving platform loops a typed scheduler hook for queued async bridge
-  windows; macOS, Linux, and Windows C loops now parse that operation, retain
+  windows. macOS, Linux, and Windows C loops now parse that operation, retain
   the target window, issue `lepusa-drain-v1` requests through the existing
-  handoff callback, and evaluate returned `lepusa-ops-v3` drain packets;
-  approved `window.*` dispatches now lower official plugin response payloads
+  handoff callback, and evaluate returned `lepusa-ops-v3` drain packets.
+  Approved `window.*` dispatches now lower official plugin response payloads
   into `window-control` executable operations, and macOS, Linux, and Windows
   WebView loops now consume the sync window control set for title, size,
   position, fullscreen, show/hide/focus, minimize/maximize/unmaximize, and
   close, plus `navigate-window` operations from approved bridge handoff
-  packets;
-  runtime sessions now own a dynamic window lifecycle contract:
+  packets.
+  Runtime sessions now own a dynamic window lifecycle contract:
   `open_window` resolves a new `WindowConfig` into session assets, services,
   bridge/webview boot data, and an `open-window` operation, while
   `request_window_close` and `close_window` separate close-request hooks from
-  final asset/listener cleanup and the `close-window` operation; the official
+  final asset/listener cleanup and the `close-window` operation. The official
   `window.open` plugin route now gives source and packaged frontend code the
   same app-facing bridge boundary, lowering approved dispatches into
   `open-window` executable operations, and approved source or packaged
   `window.close` dispatches now emit the matching `close-window` lifecycle
   cleanup operation beside the current native frame close control, and the
-  macOS/Linux loops consume that typed close operation from bridge packets;
-  source runtime hosts now retain the updated dynamic-window session for later
+  macOS/Linux loops consume that typed close operation from bridge packets.
+  Source runtime hosts now retain the updated dynamic-window session for later
   asset resolution, and platform runners pass URL-routed asset resolvers into
-  native loops instead of first-window-scoped resolvers;
-  bridge handoff packets now use `lepusa-ops-v3` records that carry the
+  native loops instead of first-window-scoped resolvers.
+  Bridge handoff packets now use `lepusa-ops-v3` records that carry the
   dynamic `open-window` URL, title, size, resizable flag, bridge source, native
   hook, asset protocol, and `evaluate-script` payloads needed by native WebView
-  handlers; macOS, Linux, and Windows now consume those `open-window` records by
+  handlers. macOS, Linux, and Windows now consume those `open-window` records by
   creating labeled WKWebView/WebKitGTK/WebView2 windows with target-window
   response evaluation and URL-routed asset resolution, and they consume
   packetized `evaluate-script` and `navigate-window` records in the target
-  WebView; source and bundled macOS/Linux/Windows launches now feed additional
+  WebView. Source and bundled macOS/Linux/Windows launches now feed additional
   initial WebViews through the same native open-window consumer before entering
   the platform event loop, so static multi-window plans and later dynamic
-  windows share one creation boundary; macOS and Linux now track native window
+  windows share one creation boundary. macOS and Linux now track native window
   lifetime across dynamic windows and quit service supervision only after the
-  last native window closes;
+  last native window closes.
   `NativeOperationExecutor` now gives platform loops one typed execution report
   boundary for startup, lifecycle, bridge-drain, dynamic window, and desktop
   shell operations,
   and canonical `RunReport` values expose those execution counts for source and
-  packaged native plans; platform packages now expose operation executors for
+  packaged native plans. Platform packages now expose operation executors for
   their current WebView script-evaluation, window-control, and desktop-shell
   support, with app show/hide/setTheme/exit/restart reported as executed,
   native restart relaunching the current command line before exit, macOS dock
   visibility, native macOS/Linux/Windows app-menu and window-menu bars,
   macOS/Linux/Windows tray operations and menu accelerators, and
-  macOS/Linux/Windows menu and tray item click dispatch reported as executed;
-  native loops now execute retained async bridge drain requests through packetized
-  `lepusa-drain-v1` callbacks from the platform event loop; macOS, Linux, and
+  macOS/Linux/Windows menu and tray item click dispatch reported as executed.
+  Native loops now execute retained async bridge drain requests through packetized
+  `lepusa-drain-v1` callbacks from the platform event loop. macOS, Linux, and
   Windows now route normal bridge handoffs and drain handoffs through one
   native packet-application path and drain bounded follow-up work until the
   queue is empty.
@@ -213,58 +213,56 @@
 
 ## Milestone 4: CLI
 
-- Implement:
-  - `lepusa doctor [--strict] [--json]`: validates public planning boundaries
-    and reports target native launch gate, bundle contract checks, signing
-    prerequisites, and backend preflight diagnostics, with one machine-readable
-    health report for tooling and a strict CI gate for missing handlers, bundle
-    contract failures, release-readiness issues, package-readiness blockers,
-    and selected-target native launch blockers.
-  - `lepusa plan`: prints a runtime plan summary.
-  - `lepusa manifest`: prints the native-runner launch manifest JSON.
-  - `lepusa native-plan`: prints backend bootstrap JSON for platform runners.
-  - `lepusa run [--json]`: prints a no-window native runner smoke summary with target launch readiness and the canonical `RunReport` for tooling.
-  - `lepusa bridge`: prints the generated frontend IPC bridge.
-  - `lepusa asset`: prints the runtime asset protocol JSON envelope.
-  - `lepusa lifecycle`: prints runtime lifecycle step JSON.
-  - `lepusa bridge-task`: reports source bridge task scheduling metadata.
-  - `lepusa bridge-handoff`: reports source immediate/deferred native bridge handoff.
-  - `lepusa bridge-complete`: executes source deferred bridge completion and reports the native completion envelope.
-  - `lepusa bridge-dispatch`: executes source bridge messages and reports the native callback envelope.
-  - `lepusa bridge-loop`: feeds one source bridge message through the adapter loop and reports the window delivery envelope with immediate scripts, async completions, evaluation scripts, and executable evaluation operations. Runtime adapters also expose `drain_window` for async work captured by native message-handler callbacks.
-  - `lepusa bridge-drain`: probes the source split native path by running the handoff callback before draining pending async bridge work into a window delivery envelope.
-  - `lepusa launch-session [--async-bridge]`: emits a target-aware source launch readiness envelope with session JSON, backend preflight, launch capability, requested versus effective bridge mode, and optional async-capable bridge scheduler metadata.
-  - `lepusa verify [macos|windows|linux] [--json]`: runs the no-write project proof across runtime plan, dev plan, manifest assets, handler coverage, native launch session, bundle contracts, release-readiness, and package-readiness, with machine-readable output for CI.
-  - `lepusa bundle-plan [--json]`: prints a target bundle plan, with a machine-readable artifact/resource/signing/file report for tooling.
-  - `lepusa bundle-inspect [--json]`: parses packaged `lepusa/distribution.json` and reports installer-facing artifact, resource, dependency, runtime executable, and signing metadata.
-  - `lepusa bundle-release-plan [--json]`: lowers packaged distribution metadata into ordered release steps for dependency validation, resource staging, signing, and artifact collection.
-  - `lepusa bundle-package-plan [--json]`: lowers packaged distribution metadata into target-aware packaging commands, expected outputs, and blockers.
-  - `lepusa bundle-package-write [--json]`: writes `package-plan.json`, `package-checklist.md`, and a target package script for release automation.
-  - `lepusa bundle-install-smoke-plan [--json]`: lowers packaged distribution metadata into clean-machine installed-file checks and `lepusa-runtime` smoke commands.
-  - `lepusa bundle-install-smoke-write [--json]`: writes `install-smoke-plan.json`, `install-smoke-checklist.md`, and a target install-smoke script for post-install validation.
-  - `lepusa publish-plan [--json]`: derives the target-aware third-party project ship path from `lepusa.json`, including strict verification, bundle materialization, distribution manifest path, release/package/install-smoke handoff roots, final package script command, and release/package/install-smoke readiness.
-  - `lepusa bundle-write`: writes planned platform bundle files.
-  - `lepusa init`: writes a standalone MoonBit project skeleton, with `--workspace <lepusa-root>` for local pre-publish development against a checkout.
-  - `lepusa build`: alias for materializing the current bundle plan.
-  - `lepusa bundle`: alias for materializing the current bundle plan.
-  - `lepusa plugin new`: writes a standalone plugin package skeleton, with `--workspace <lepusa-root>` for local pre-publish development against a checkout.
-  - `lepusa dev [--json]`: lowers the project to a runtime development plan,
-    with a `devSession` source/reload/supervision contract for native runners
-    and external tooling.
-  - `lepusa-runtime --manifest`: summarizes bundled runtime data for diagnostics.
-  - `lepusa-runtime run`: prepares target-aware bundled runtime launch plans and reports launch readiness without opening windows.
-  - `lepusa-runtime launch`: opens bundled macOS WKWebViews, Linux WebKitGTK windows when GTK3/WebKit2GTK are available, and Windows WebView2 windows when `WebView2Loader.dll` and the WebView2 Runtime are available.
-  - `lepusa-runtime bootstrap`: emits target-aware bundled bootstrap JSON for native loops.
-  - `lepusa-runtime asset`: resolves bundled runtime assets for protocol handlers.
-  - `lepusa-runtime lifecycle`: selects bundled lifecycle services and actions.
-  - `lepusa-runtime bridge-task`: reports packaged bridge task scheduling metadata.
-  - `lepusa-runtime bridge-handoff`: reports packaged immediate/deferred native bridge handoff.
-  - `lepusa-runtime bridge-complete`: executes packaged deferred bridge completion and reports the native completion envelope.
-  - `lepusa-runtime bridge-dispatch`: executes packaged bridge messages and reports the native callback envelope.
-  - `lepusa-runtime bridge-loop`: feeds one packaged bridge message through the adapter loop and reports the window delivery envelope with immediate scripts, async completions, evaluation scripts, and executable evaluation operations. Bundled runtime adapters also expose `drain_window` for async work captured by native message-handler callbacks.
-  - `lepusa-runtime bridge-drain`: probes the packaged split native path by running the handoff callback before draining pending async bridge work into a window delivery envelope.
-  - `lepusa-runtime launch-session [--async-bridge]`: emits a packaged native-loop launch readiness envelope with session JSON, backend preflight, launch capability, requested versus effective bridge mode, and optional async-capable bridge scheduler metadata.
-  - `lepusa-runtime invoke`: dispatches packaged bridge calls through registered official native handlers.
+CLI command coverage:
+
+| Command | Summary |
+| --- | --- |
+| `lepusa doctor [--strict] [--json]` | Validates public planning boundaries and reports target native launch gate, bundle contract checks, signing prerequisites, and backend preflight diagnostics, with one machine-readable health report for tooling and a strict CI gate for missing handlers, bundle contract failures, release-readiness issues, package-readiness blockers, and selected-target native launch blockers. |
+| `lepusa plan` | Prints a runtime plan summary. |
+| `lepusa manifest` | Prints the native-runner launch manifest JSON. |
+| `lepusa native-plan` | Prints backend bootstrap JSON for platform runners. |
+| `lepusa run [--json]` | Prints a no-window native runner smoke summary with target launch readiness and the canonical `RunReport` for tooling. |
+| `lepusa bridge` | Prints the generated frontend IPC bridge. |
+| `lepusa asset` | Prints the runtime asset protocol JSON envelope. |
+| `lepusa lifecycle` | Prints runtime lifecycle step JSON. |
+| `lepusa bridge-task` | Reports source bridge task scheduling metadata. |
+| `lepusa bridge-handoff` | Reports source immediate/deferred native bridge handoff. |
+| `lepusa bridge-complete` | Executes source deferred bridge completion and reports the native completion envelope. |
+| `lepusa bridge-dispatch` | Executes source bridge messages and reports the native callback envelope. |
+| `lepusa bridge-loop` | Feeds one source bridge message through the adapter loop and reports the window delivery envelope with immediate scripts, async completions, evaluation scripts, and executable evaluation operations. Runtime adapters also expose `drain_window` for async work captured by native message-handler callbacks. |
+| `lepusa bridge-drain` | Probes the source split native path by running the handoff callback before draining pending async bridge work into a window delivery envelope. |
+| `lepusa launch-session [--async-bridge]` | Emits a target-aware source launch readiness envelope with session JSON, backend preflight, launch capability, requested versus effective bridge mode, and optional async-capable bridge scheduler metadata. |
+| `lepusa verify [macos\|windows\|linux] [--json]` | Runs the no-write project proof across runtime plan, dev plan, manifest assets, handler coverage, native launch session, bundle contracts, release-readiness, and package-readiness, with machine-readable output for CI. |
+| `lepusa bundle-plan [--json]` | Prints a target bundle plan, with a machine-readable artifact/resource/signing/file report for tooling. |
+| `lepusa bundle-inspect [--json]` | Parses packaged `lepusa/distribution.json` and reports installer-facing artifact, resource, dependency, runtime executable, and signing metadata. |
+| `lepusa bundle-release-plan [--json]` | Lowers packaged distribution metadata into ordered release steps for dependency validation, resource staging, signing, and artifact collection. |
+| `lepusa bundle-package-plan [--json]` | Lowers packaged distribution metadata into target-aware packaging commands, expected outputs, and blockers. |
+| `lepusa bundle-package-write [--json]` | Writes `package-plan.json`, `package-checklist.md`, and a target package script for release automation. |
+| `lepusa bundle-install-smoke-plan [--json]` | Lowers packaged distribution metadata into clean-machine installed-file checks and `lepusa-runtime` smoke commands. |
+| `lepusa bundle-install-smoke-write [--json]` | Writes `install-smoke-plan.json`, `install-smoke-checklist.md`, and a target install-smoke script for post-install validation. |
+| `lepusa publish-plan [--json]` | Derives the target-aware third-party project ship path from `lepusa.json`, including strict verification, bundle materialization, distribution manifest path, release/package/install-smoke handoff roots, final package script command, and release/package/install-smoke readiness. |
+| `lepusa bundle-write` | Writes planned platform bundle files. |
+| `lepusa init` | Writes a standalone MoonBit project skeleton, with `--workspace <lepusa-root>` for local pre-publish development against a checkout. |
+| `lepusa build` | Alias for materializing the current bundle plan. |
+| `lepusa bundle` | Alias for materializing the current bundle plan. |
+| `lepusa plugin new` | Writes a standalone plugin package skeleton, with `--workspace <lepusa-root>` for local pre-publish development against a checkout. |
+| `lepusa dev [--json]` | Lowers the project to a runtime development plan, with a `devSession` source/reload/supervision contract for native runners and external tooling. |
+| `lepusa-runtime --manifest` | Summarizes bundled runtime data for diagnostics. |
+| `lepusa-runtime run` | Prepares target-aware bundled runtime launch plans and reports launch readiness without opening windows. |
+| `lepusa-runtime launch` | Opens bundled macOS WKWebViews, Linux WebKitGTK windows when GTK3/WebKit2GTK are available, and Windows WebView2 windows when `WebView2Loader.dll` and the WebView2 Runtime are available. |
+| `lepusa-runtime bootstrap` | Emits target-aware bundled bootstrap JSON for native loops. |
+| `lepusa-runtime asset` | Resolves bundled runtime assets for protocol handlers. |
+| `lepusa-runtime lifecycle` | Selects bundled lifecycle services and actions. |
+| `lepusa-runtime bridge-task` | Reports packaged bridge task scheduling metadata. |
+| `lepusa-runtime bridge-handoff` | Reports packaged immediate/deferred native bridge handoff. |
+| `lepusa-runtime bridge-complete` | Executes packaged deferred bridge completion and reports the native completion envelope. |
+| `lepusa-runtime bridge-dispatch` | Executes packaged bridge messages and reports the native callback envelope. |
+| `lepusa-runtime bridge-loop` | Feeds one packaged bridge message through the adapter loop and reports the window delivery envelope with immediate scripts, async completions, evaluation scripts, and executable evaluation operations. Bundled runtime adapters also expose `drain_window` for async work captured by native message-handler callbacks. |
+| `lepusa-runtime bridge-drain` | Probes the packaged split native path by running the handoff callback before draining pending async bridge work into a window delivery envelope. |
+| `lepusa-runtime launch-session [--async-bridge]` | Emits a packaged native-loop launch readiness envelope with session JSON, backend preflight, launch capability, requested versus effective bridge mode, and optional async-capable bridge scheduler metadata. |
+| `lepusa-runtime invoke` | Dispatches packaged bridge calls through registered official native handlers. |
+
+Other CLI milestones:
 - Consume standalone `lepusa.json` project manifests for planning, manifest
   generation, and bundle materialization.
 - Extract `@lepusa/project` as the reusable parser for standalone
@@ -335,7 +333,7 @@ desktop core is reliable.
 
 - macOS `.app` and DMG artifact paths are represented in `BundlePlan`.
 - Windows native launcher executable and installer artifact paths are
-  represented in `BundlePlan`; `BundlePlan::files()` emits generated launcher C
+  represented in `BundlePlan`. `BundlePlan::files()` emits generated launcher C
   source plus a `.cmd` smoke fallback for package generators and local checks.
 - Linux desktop integration and portable bundle artifact paths are represented
   in `BundlePlan`.
@@ -347,7 +345,7 @@ desktop core is reliable.
   packaged asset directories.
 - `BundlePlan::runtime_dependencies()` emits target WebView/runtime loader
   requirements, including Windows WebView2 Runtime plus `WebView2Loader.dll`
-  placement beside the packaged Lepusa runtime; file-backed dependencies can
+  placement beside the packaged Lepusa runtime. File-backed dependencies can
   declare source paths that `bundle-write` copies before verification, and
   standalone `lepusa.json` projects can override those sources through
   `runtimeDependencies`.

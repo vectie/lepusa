@@ -92,7 +92,7 @@ bundle metadata once, then derive the runtime plan, runtime host, and bundle
 plan with the same registered route set.
 `DesktopKit::with_sync_plugins` and `DesktopProject::with_sync_plugins` install
 the official plugin profile whose command declarations and registered handlers
-fit the current sync native WebView loops; async-heavy APIs such as filesystem,
+fit the current sync native WebView loops. Async-heavy APIs such as filesystem,
 dialogs, shell, and updaters remain explicit opt-ins until native loops can wake
 and drain deferred async bridge completions.
 
@@ -267,7 +267,7 @@ navigation, effects, and service work, then get back a typed report of executed,
 skipped, and failed operations.
 The same executor boundary covers dynamic windows: `RuntimeSession::open_window`
 resolves a fresh `WindowConfig` into protocol mappings, virtual files, local
-services, bridge initialization scripts, and an `open-window` executable plan;
+services, bridge initialization scripts, and an `open-window` executable plan.
 `RuntimeSession::close_window` removes the session-owned window assets/listeners
 and emits a `close-window` executable operation. Native platform packages still
 decide how to create or destroy the concrete WKWebView, WebKitGTK, or WebView2
@@ -284,7 +284,7 @@ native backend can keep one queue-backed handoff callback, one async drain
 delivery callback, one executable drain-packet payload callback, and one
 `drain-bridge-window` operation descriptor for the WebView it launched.
 `NativeWebViewLaunchPacket` carries that window label with the rest of the
-C/WebView launch ABI; platform C loops still need an async pump before retained
+C/WebView launch ABI. Platform C loops still need an async pump before retained
 drain requests can consume the event-loop drain strategy directly.
 
 Command rules:
@@ -298,7 +298,7 @@ Command rules:
 - `RuntimeLaunchManifest.capabilities` carries the capability grants as native
   runtime data, so packaged apps and platform diagnostics can inspect the same
   permissions that dispatch enforces.
-- Capabilities can scope grants by `windows`, `origins`, and `platforms`; empty
+- Capabilities can scope grants by `windows`, `origins`, and `platforms`. Empty
   arrays mean all. Runtime dispatch evaluates platform-scoped grants against
   `RuntimeConfig.platform`, using target names such as `macos`, `linux`, and
   `windows`.
@@ -306,7 +306,7 @@ Command rules:
   `filesystem.write`, `file-dialog`, `network`, `shell`, `dialog`, `opener`,
   `clipboard`, `notification`, `localhost`, `deep-link`, `single-instance`,
   `tray`, `auto-launch`, `window`, `window-state`, `updater`, `service-discovery`,
-  `process.info`, `process.environment`, and `process.control`; custom names
+  `process.info`, `process.environment`, and `process.control`. Custom names
   use `custom:<name>`.
 - `RuntimePlan::command_routes()` lists every declared route, while
   `RuntimePlan::window_command_routes(label)` returns only routes granted to
@@ -399,15 +399,15 @@ asset requests before platform file IO happens.
 `RuntimeHost::resolve_asset_json(url)` expose the same decision as a compact
 backend wire envelope: `{ok,url,mimeType,body}` for virtual content, local file
 paths, or packaged file paths, and `{ok:false,url,error}` for denial or misses.
-Their `resolve_window_asset_json` variants are the production native boundary;
-the unscoped forms remain useful for CLI inspection and manifest smoke tests.
+Their `resolve_window_asset_json` variants are the production native boundary.
+The unscoped forms remain useful for CLI inspection and manifest smoke tests.
 The CLI command `lepusa asset <url>` runs that exact path against the current
 project manifest, giving backend implementers and app authors a no-window smoke
 test for protocol mappings and virtual asset generation.
 
 `RuntimeHost::dispatch_json(input)` is the native hook contract. The generated
 bridge sends a JSON object with `id`, `windowLabel`/`window_label`, `plugin`,
-`command`, and string `payload`; the runtime decodes it into `InvokeRequest`,
+`command`, and string `payload`. The runtime decodes it into `InvokeRequest`,
 dispatches through `CommandRegistry` with plan capabilities, and encodes the
 `{id,payload}` or `{id,error}` response expected by the frontend bridge.
 `CommandRegistry` supports both sync and async command handlers. Native loops
@@ -424,7 +424,7 @@ per-WebView `eventDispatchHook` from `RuntimeWebViewBoot` or
 `RuntimeWebViewSpec` when delivering `Event::to_json()` payloads into the page.
 `RuntimeSession::apply_actions` resolves `Cmd::emit` into per-WebView
 `FrontendEventDispatch` values, including the hook name and exact JavaScript
-expression to evaluate. `AppTarget` emits one dispatch per WebView; window and
+expression to evaluate. `AppTarget` emits one dispatch per WebView, while window and
 WebView targets resolve to the matching label before the platform boundary.
 
 `RuntimePlan::actions(cmd)` lowers app commands into backend-executable
@@ -454,11 +454,11 @@ probes, and future supervisors share one status and counter contract.
 plus the first execution failure, so target checks can tell whether a run plan
 only prepared work or whether a platform executor could actually handle it.
 The macOS and Linux platform packages provide executors that mark WebView
-script evaluation as executable today; Windows can create a WebView2 window and
+script evaluation as executable today. Windows can create a WebView2 window and
 navigate to the planned URL, but keeps script evaluation skipped until the
 bridge response operation loop lands.
 `NativeExecutionPlan` exposes startup evaluation scripts and navigations as
-typed views; source and bundled prepared run plans append startup frontend
+typed views. Source and bundled prepared run plans append startup frontend
 event scripts to the matching `NativeWebViewPlan` initialization script before a
 platform runner opens the window.
 
@@ -483,7 +483,7 @@ Lifecycle hooks use the same lowering path. App authors attach commands to
 `WindowClosed(label)`. Platform backends consume the prelowered
 `NativeExecutionPlan` lifecycle steps from their event loop instead of
 rebuilding lifecycle actions from app configuration.
-`startupActions` is the immediate boot queue; `lifecycleHooks` is the event-loop
+`startupActions` is the immediate boot queue, and `lifecycleHooks` is the event-loop
 view of the same model for native runners that dispatch lifecycle events.
 `RuntimeSession::apply_actions(actions)` is the portable execution step: it
 returns backend operations to perform and an updated session with navigation
@@ -538,7 +538,7 @@ reports run, so closing a desktop window does not leave localhost sidecars
 behind if the WebView loop owns process lifetime.
 `BundledRuntimeManifest::service_plan()` provides the same sidecar view for
 packaged `lepusa/runtime.json` files, keeping source-run and bundle-run
-supervision contracts aligned; bundled service plans lower to the same
+supervision contracts aligned. Bundled service plans lower to the same
 `LocalServiceSupervisorPlan`.
 `NativeRuntime::new(backend, host)` is the backend-owned wrapper over that
 handoff. It is the narrow surface a real WKWebView/WebView2/WebKitGTK loop
@@ -562,7 +562,7 @@ resolver for native runners that consume only the launch manifest.
 metadata, windows, sources, official plugins, capabilities, filesystem scopes,
 startup commands, and lifecycle hooks into a `ProjectConfig` carrying a
 `ProjectManifest`, root `Cell`, and `CommandRegistry`. `ProjectConfig::load`
-is the file-backed entry point; it reads the manifest and resolves relative
+is the file-backed entry point. It reads the manifest and resolves relative
 paths from the config file directory. The CLI delegates to that package API
 instead of carrying its own project loader.
 `@lepusa/runtime/bundled` is the runtime-executable companion for packaged
@@ -593,7 +593,7 @@ receives a response script, and evaluates it back in the WebView so
 The same stub registers a `WKURLSchemeHandler` for the app asset protocol.
 Protocol requests are passed back to MoonBit, which resolves runtime bridge,
 virtual, local, and packaged assets and returns a compact packet describing
-either in-memory content or a file path; Objective-C only adapts that packet to
+either in-memory content or a file path. Objective-C only adapts that packet to
 WebKit response calls.
 `NativeRuntime::prepare_bridge_message(message)` is the MoonBit-owned
 capture boundary shared by platform packages: it resolves the target WebView
@@ -636,7 +636,7 @@ virtual, local, and packaged assets, so Linux packaged manifests can open their
 first `lepusa://` WebView through `launch_bundled(manifest)`.
 Bridge dispatches that return the official `window-control` response contract
 now expose a typed `NativeWindowControl` executable operation beside the
-response evaluation script; platform loops should execute that operation only
+response evaluation script. Platform loops should execute that operation only
 after the MoonBit dispatch succeeds, preserving capability enforcement.
 Approved source or packaged `window.open` and `window.close` dispatches also
 emit the corresponding runtime-owned `open-window` and `close-window`
@@ -651,12 +651,12 @@ The operation records the desktop domain, action, target, source window label,
 and validated payload so platform shell consumers can attach menus, tray state,
 dock/app controls, and menu-click plumbing without bypassing the shared
 capability and registry boundary. Native macOS, Linux, and Windows loops parse
-those records from `lepusa-ops-v3` packets; app
+those records from `lepusa-ops-v3` packets. App
 show/hide/setTheme/exit/restart execute inside the event loop, restart
 relaunches the current command line before the current window set closes, and
 macOS also applies app dock visibility, macOS/Linux/Windows apply app and
 window menu bars plus status-item tray operations for icon, tooltip, menu, menu
-popup, visibility, and destroy; macOS menu items apply supported accelerator
+popup, visibility, and destroy. macOS menu items apply supported accelerator
 strings as native key equivalents and modifier masks, while Linux menu items
 attach the same shortcut strings through per-window GTK accel groups and
 Windows menu items register the same shortcut strings in per-window key dispatch
@@ -691,7 +691,7 @@ discoverable WebView2 Runtime are available, and wires WebView2 messages
 through the MoonBit handoff callback into `ExecuteScript` for sync bridge
 responses and packetized follow-up evaluation.
 Native bridge callbacks on macOS, Linux, and Windows now flow through one
-packet-application path per backend; async drain callbacks use that same path
+packet-application path per backend. Async drain callbacks use that same path
 and continue draining bounded follow-up work until the queue is empty.
 Windows custom asset serving, sync response evaluation, dynamic windows, window
 controls, and async bridge drain/wakeup support are reported through the same
@@ -730,7 +730,7 @@ wrapper traps `INT`, `TERM`, and `HUP`, waits on the runtime PID, and forwards
 termination so CLI smoke runs do not strand supervised local services. Windows
 plans make the app `.exe` the primary launcher artifact and emit generated C
 source for a native wrapper that starts `lepusa-runtime.exe`, waits for
-completion, and returns the runtime exit code; the `.cmd` file remains a smoke
+completion, and returns the runtime exit code. The `.cmd` file remains a smoke
 fallback. The macOS runtime also installs a native window delegate that stops
 tracked local services before terminating the app when the window closes.
 Its post-write checks parse `lepusa/runtime.json`, prepare the bundled
@@ -738,7 +738,7 @@ native launch session, and apply the target `NativeLaunchCapability`, so
 pre-install smoke verification cannot mark a Windows or async-bridge bundle
 ready before the selected backend owns the required native loop. The checks also
 run a built-in sync bridge dispatch through the packaged runtime when a WebView
-allows one of the bundled catalog routes; custom application routes remain a
+allows one of the bundled catalog routes. Custom application routes remain a
 generated-handler responsibility. The native CLI also parses
 `lepusa/distribution.json` and verifies that installer-facing artifact,
 resource, dependency, runtime executable, and signing fields are present before
@@ -761,7 +761,7 @@ package generators are added. Each step carries typed distribution entries with
 kind, name, optional path/sourcePath, required flag, description, and original
 JSON, so package generators do not need ad hoc manifest parsing.
 `@lepusa/bundle.write_release_plan` persists the same contract as
-`release-plan.json` plus `release-checklist.md`; the CLI exposes it as
+`release-plan.json` plus `release-checklist.md`. The CLI exposes it as
 `lepusa bundle-release-write`, giving release automation a concrete handoff
 artifact without moving installer policy into the bundle writer.
 `BundleDistributionManifest::package_plan()` is the next handoff: it maps the
@@ -770,7 +770,7 @@ same manifest to target-aware package commands, expected outputs, and blockers.
 `package-checklist.md`, and a platform package script (`package.sh` or
 `package.ps1`), with Windows also receiving a generated NSIS script. Lepusa
 still does not execute external signing or installer tools inside the core
-writer; it produces the contract and scripts that release automation can run.
+writer. It produces the contract and scripts that release automation can run.
 `BundleDistributionManifest::install_smoke_plan()` is the post-install
 handoff. It computes the installed runtime manifest path, required installed
 bundle files, runtime dependency files with concrete paths, and a small
@@ -783,7 +783,7 @@ policy while still making it reproducible.
 
 This split keeps application configuration, runtime planning, and installer
 work separate. Future macOS, Windows, and Linux packaging code should consume
-`BundlePlan::files()` rather than duplicating bundle layout decisions.
+`BundlePlan::files()` instead of duplicating bundle layout decisions.
 
 ## Local Services
 
@@ -813,7 +813,7 @@ Framework support needed for this mode:
 `Source::localhost(...)` lowers to a normal HTTP WebView URL and, when given a
 command, emits a `LocalService` entry into `RuntimeSession` and
 `RuntimeLaunchManifest.localServices`. Platform backends own process spawning,
-readiness polling, retry UI, shutdown policy, and runner-exit cleanup; Lepusa
+readiness polling, retry UI, shutdown policy, and runner-exit cleanup. Lepusa
 core only carries the portable service contract. Native macOS, Linux, and
 Windows service hooks now terminate replaced service processes and register
 process-exit/interruption cleanup handlers when the first sidecar starts.
@@ -849,7 +849,7 @@ file under `resources`.
 Packaged asset resources keep their source path as bundler input, while the
 generated bundle runtime manifest rewrites `package:` protocol mappings to the
 bundle-relative `lepusa/assets/<window>` directory.
-`lepusa bundle-write` copies planned resources to those bundle paths; future
+`lepusa bundle-write` copies planned resources to those bundle paths. Future
 installer/signing steps should consume the same `BundleResource` list.
 
 `BundlePlan::signing_prerequisites()` is the signing boundary for that next
@@ -1012,7 +1012,7 @@ Platform loops should construct one `BundledRuntime` per app instance so
 stateful handlers such as `store` survive repeated bridge calls.
 
 Native run/build/bundle commands should consume the same `RuntimePlan` and
-`BundlePlan` objects rather than maintaining parallel configuration paths.
+`BundlePlan` objects instead of maintaining parallel configuration paths.
 
 `@lepusa/scaffold` owns standalone app and plugin skeleton generation. The CLI
 commands `lepusa init` and `lepusa plugin new` are wrappers over
