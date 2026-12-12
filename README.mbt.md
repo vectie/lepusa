@@ -1,5 +1,7 @@
 # Lepusa
 
+[中文文档](README_CN.md)
+
 Lepusa is a standalone MoonBit desktop application framework.
 
 The core decision is to build a MoonBit-owned, Tauri-shaped framework on top of
@@ -8,6 +10,7 @@ are references to learn from, not runtime layers that app authors must carry.
 
 Start with:
 
+- [Product Contract](docs/PRODUCT_CONTRACT.md)
 - [Documentation Guide](docs/README.md)
 - [Research Decision](docs/DESKTOP_FRAMEWORK_RESEARCH.md)
 - [Architecture Plan](docs/ARCHITECTURE.md)
